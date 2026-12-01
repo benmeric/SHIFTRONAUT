@@ -109,6 +109,16 @@ godot --headless --fixed-fps 60 -s tests/test_sim.gd -- smart    # önden bakan 
    oyun boyutunu **1280×720** yap. Sayfayı *public* olarak kaydet.
 5. Jam sayfasından (*Submit your game*) projeyi **Game Off 2026**'ya gönder.
    Son tarih: **1 Aralık 2026 13:37 PST = 2 Aralık 00:37 Türkiye saati**.
+6. Public GitHub deposu: https://github.com/new → ad **`SHIFTRONAUT`**, README ekleme.
+   Remote zaten ayarlı (`origin = https://github.com/benmeric/SHIFTRONAUT.git`):
+   ```
+   git branch -M main
+   git push -u origin main
+   ```
+
+> **Proje adı:** Her yerde **SHIFTRONAUT** — itch.io başlığı, GitHub deposu
+> `benmeric/SHIFTRONAUT`, `project.godot` ve HTML başlığı. Yerel klasör adı
+> `game_off_2026_rocket` yalnızca geliştirme klasörüdür, yayında hiç görünmez.
 
 ## Jam teslim kontrol listesi
 - [x] Tema açıklandı mı? Teması oyuna bağla (hikâye, bölge adları, mekanik): SHIFT
