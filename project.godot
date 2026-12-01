@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="SHIFTRONAUT"
-config/description="SHIFTRONAUT - GitHub Game Off 2026 (tema: SHIFT). Tek tuşla (SHIFT) roketi uzaya çıkar, meteorlardan ve uzay çöplerinden kaç."
+config/description="SHIFTRONAUT - GitHub Game Off 2026 (theme: SHIFT). A one-key rocket game: hold SHIFT to climb, release to fall, and dodge meteors and space junk on the way to space."
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
