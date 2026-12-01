@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://6viukax7sv4y"]
+
+[ext_resource type="Script" uid="uid://qphdow386gxr" path="res://scripts/astronaut.gd" id="astro"]
+[ext_resource type="Script" uid="uid://d3gnvvc4gh7mx" path="res://scripts/engine_audio.gd" id="audio"]
+[ext_resource type="Script" uid="uid://c2j8me37mau0k" path="res://scripts/space_background.gd" id="bg"]
+[ext_resource type="Script" uid="uid://mait3t0w05mk" path="res://scripts/earth.gd" id="earth"]
+[ext_resource type="Script" uid="uid://pihxatk3l2ux" path="res://scripts/elevator.gd" id="elev"]
+[ext_resource type="Script" uid="uid://d4dcsck7isrwp" path="res://scripts/game.gd" id="game"]
+[ext_resource type="Script" uid="uid://d27rk2r1pvn0s" path="res://scripts/hud.gd" id="hud"]
+[ext_resource type="Script" uid="uid://c6u2jihi56lfp" path="res://scripts/rocket.gd" id="rocket"]
+[ext_resource type="Texture2D" uid="uid://cd6uum7xoa7e4" path="res://asset/base/bus.png" id="t_bus"]
+[ext_resource type="Texture2D" uid="uid://bpbwo3de2k2ir" path="res://asset/base/fence_1.png" id="t_fence_1"]
+[ext_resource type="Texture2D" uid="uid://cal4r6ghc7pnp" path="res://asset/base/fence_2.png" id="t_fence_2"]
+[ext_resource type="Texture2D" uid="uid://dub7qfq8y5h4u" path="res://asset/base/floodlight_1.png" id="t_floodlight_1"]
+[ext_resource type="Texture2D" uid="uid://eyx8kqxlfl6v" path="res://asset/base/floodlight_2.png" id="t_floodlight_2"]
+[ext_resource type="Texture2D" uid="uid://c7m0taghap64g" path="res://asset/base/floodlight_3.png" id="t_floodlight_3"]
+[ext_resource type="Texture2D" uid="uid://d1v3rrdq2rwbr" path="res://asset/base/fuel_tanks.png" id="t_fuel_tanks"]
+[ext_resource type="Texture2D" uid="uid://bw7bcvx81a0f" path="res://asset/earth_bg/ground.png" id="t_ground"]
+[ext_resource type="Texture2D" uid="uid://dl4fot7tt23kh" path="res://asset/base/hangar.png" id="t_hangar"]
+[ext_resource type="Texture2D" uid="uid://cqb8no7kkjwty" path="res://asset/earth_bg/hills.png" id="t_hills"]
+[ext_resource type="Texture2D" uid="uid://c7gbegehp1tc0" path="res://asset/base/mission_control.png" id="t_mission_control"]
+[ext_resource type="Texture2D" uid="uid://caoqvexljjcnp" path="res://asset/base/radar_tower.png" id="t_radar_tower"]
+[ext_resource type="Texture2D" uid="uid://b1atjpc6qguw" path="res://asset/rocket/launch_tower.png" id="t_tower"]
+
+[node name="Game" type="Node2D" unique_id=627129312]
+script = ExtResource("game")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=505648169]
+layer = -10
+
+[node name="SpaceBackground" type="Node2D" parent="Background" unique_id=2048113831]
+script = ExtResource("bg")
+
+[node name="World" type="Node2D" parent="." unique_id=1201477966]
+
+[node name="Earth" type="Node2D" parent="World" unique_id=1774075981]
+script = ExtResource("earth")
+
+[node name="Base" type="Node2D" parent="World" unique_id=1937082327]
+
+[node name="Hills" type="Sprite2D" parent="World/Base" unique_id=156280208]
+texture_repeat = 2
+position = Vector2(-1379, -79)
+texture = ExtResource("t_hills")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4000, 76)
+
+[node name="Dirt" type="ColorRect" parent="World/Base" unique_id=1045271596]
+offset_left = -1300.0
+offset_top = 75.0
+offset_right = 2700.0
+offset_bottom = 1500.0
+mouse_filter = 2
+color = Color(0.4, 0.22, 0.12, 1)
+
+[node name="Ground" type="Sprite2D" parent="World/Base" unique_id=1796086853]
+texture_repeat = 2
+position = Vector2(-1300, -16)
+texture = ExtResource("t_ground")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4000, 93)
+
+[node name="Asphalt" type="ColorRect" parent="World/Base" unique_id=582779282]
+offset_left = -120.0
+offset_top = -7.0
+offset_right = 1460.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.36, 0.37, 0.4, 1)
+
+[node name="Top" type="ColorRect" parent="World/Base/Asphalt" unique_id=784448968]
+layout_mode = 0
+offset_right = 1580.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.52, 0.53, 0.56, 1)
+
+[node name="Bottom" type="ColorRect" parent="World/Base/Asphalt" unique_id=335543229]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 1580.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.22, 0.22, 0.25, 1)
+
+[node name="Buildings" type="Node2D" parent="World/Base" unique_id=169529582]
+
+[node name="Hangar" type="Sprite2D" parent="World/Base/Buildings" unique_id=1877223229]
+position = Vector2(32, 2)
+texture = ExtResource("t_hangar")
+centered = false
+offset = Vector2(0, -123)
+
+[node name="MissionControl" type="Sprite2D" parent="World/Base/Buildings" unique_id=2081002024]
+position = Vector2(280, 2)
+texture = ExtResource("t_mission_control")
+centered = false
+offset = Vector2(0, -125)
+
+[node name="Floodlight1" type="Sprite2D" parent="World/Base/Buildings" unique_id=677847349]
+position = Vector2(530, 2)
+texture = ExtResource("t_floodlight_1")
+centered = false
+offset = Vector2(0, -97)
+
+[node name="Floodlight2" type="Sprite2D" parent="World/Base/Buildings" unique_id=636286311]
+position = Vector2(716, 2)
+texture = ExtResource("t_floodlight_2")
+centered = false
+offset = Vector2(0, -95)
+
+[node name="FuelTanks" type="Sprite2D" parent="World/Base/Buildings" unique_id=798591442]
+position = Vector2(780, 2)
+texture = ExtResource("t_fuel_tanks")
+centered = false
+offset = Vector2(0, -90)
+
+[node name="RadarTower" type="Sprite2D" parent="World/Base/Buildings" unique_id=1298484307]
+position = Vector2(975, 2)
+texture = ExtResource("t_radar_tower")
+centered = false
+offset = Vector2(0, -107)
+
+[node name="Bus" type="Sprite2D" parent="World/Base/Buildings" unique_id=1087206665]
+position = Vector2(1050, 2)
+texture = ExtResource("t_bus")
+centered = false
+offset = Vector2(0, -42)
+
+[node name="Fence2" type="Sprite2D" parent="World/Base/Buildings" unique_id=1159361305]
+position = Vector2(1170, 2)
+texture = ExtResource("t_fence_2")
+centered = false
+offset = Vector2(0, -37)
+
+[node name="Floodlight3" type="Sprite2D" parent="World/Base/Buildings" unique_id=604603404]
+position = Vector2(1300, 2)
+texture = ExtResource("t_floodlight_3")
+centered = false
+offset = Vector2(0, -95)
+
+[node name="Fence1" type="Sprite2D" parent="World/Base/Buildings" unique_id=1866727673]
+position = Vector2(-60, 2)
+texture = ExtResource("t_fence_1")
+centered = false
+offset = Vector2(0, -37)
+
+[node name="LaunchTower" type="Sprite2D" parent="World/Base" unique_id=1088646630]
+position = Vector2(583.75, -305)
+texture = ExtResource("t_tower")
+centered = false
+
+[node name="Elevator" type="Node2D" parent="World/Base" unique_id=584583827]
+position = Vector2(615, 0)
+script = ExtResource("elev")
+
+[node name="AstroStart" type="Marker2D" parent="World/Base" unique_id=902728911]
+position = Vector2(142, 0)
+
+[node name="ElevatorTop" type="Marker2D" parent="World/Base" unique_id=170309698]
+position = Vector2(615, -212)
+
+[node name="Astronaut" type="Node2D" parent="World" unique_id=1847481123]
+position = Vector2(142, 0)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("astro")
+
+[node name="Rocket" type="Node2D" parent="World" unique_id=1398458120]
+position = Vector2(640, -35)
+script = ExtResource("rocket")
+
+[node name="Hazards" type="Node2D" parent="World" unique_id=79478350]
+
+[node name="FX" type="Node2D" parent="World" unique_id=2075996769]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=86504670]
+position = Vector2(640, -200)
+
+[node name="EngineAudio" type="AudioStreamPlayer" parent="." unique_id=1625060466]
+script = ExtResource("audio")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1574647044]
+layer = 10
+
+[node name="HudDraw" type="Node2D" parent="HUD" unique_id=1402097251]
+script = ExtResource("hud")

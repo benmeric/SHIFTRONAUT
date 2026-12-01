@@ -1,0 +1,9 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+export/
+build/
+
+# WorkBuddy yerel çalışma dosyaları
+.workbuddy-ai/
