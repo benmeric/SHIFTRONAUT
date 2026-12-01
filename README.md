@@ -97,8 +97,21 @@ godot --headless --fixed-fps 60 -s tests/test_sim.gd -- smart    # önden bakan 
 ```
 Şu anki denge: hold ≈17 sn, stop ≈17 sn, random ≈26 sn içinde ölüyor. Smart bot 4 dakika hayatta kalıyor.
 
+## Yayınlama (itch.io)
+1. `export_presets.cfg` içindeki **Web** preset'iyle HTML5 derlemesi al:
+   ```
+   godot --headless --path . --export-release "Web" ../build/web/index.html
+   ```
+2. `build/web/` içeriğini zip'le (**index.html zip'in kökünde olmalı**): `build/SHIFTRONAUT-web.zip`.
+3. itch.io → *Dashboard → New project*: başlık `SHIFTRONAUT`, kapak `build/cover.png`,
+   kısa açıklama ve etiketler (`godot`, `game-jam`, `single-button`, `space`).
+4. Zip'i yükle ve **"This file will be played in the browser"** seçeneğini işaretle,
+   oyun boyutunu **1280×720** yap. Sayfayı *public* olarak kaydet.
+5. Jam sayfasından (*Submit your game*) projeyi **Game Off 2026**'ya gönder.
+   Son tarih: **1 Aralık 2026 13:37 PST = 2 Aralık 00:37 Türkiye saati**.
+
 ## Jam teslim kontrol listesi
-- [ ] Tema açıklandı mı? Teması oyuna bağla (hikâye, bölge adları, mekanik)
+- [x] Tema açıklandı mı? Teması oyuna bağla (hikâye, bölge adları, mekanik): SHIFT
 - [ ] Public GitHub reposu, son tarih **1 Aralık 2026 13:37 PST**
 - [ ] Web (HTML5) export → itch.io'ya yükle ("This file will be played in the browser")
-- [ ] Gerçek ses efektleri ve müzik (Audio de bir puanlama kategorisi)
+- [x] Gerçek ses efektleri ve müzik (Audio de bir puanlama kategorisi)
