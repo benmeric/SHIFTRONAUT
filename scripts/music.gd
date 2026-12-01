@@ -34,6 +34,7 @@ const ARP_GAIN := 0.09
 const MUSIC_DB := -9.0
 
 var frames := int(round(LOOP_T * RATE))
+var _web_wait := false          # tarayıcı ilk kullanıcı girdisine kadar sesi engeller
 
 
 func _ready() -> void:
@@ -41,7 +42,19 @@ func _ready() -> void:
 	stream = _render()
 	bus = "Music"
 	volume_db = MUSIC_DB
-	play()
+	if OS.has_feature("web"):
+		# Tarayıcılar kullanıcı etkileşimi olmadan ses başlatmaz: ilk tuşa/ BM tıklamasına kadar bekle.
+		_web_wait = true
+	else:
+		play()
+
+
+func _input(event: InputEvent) -> void:
+	if not _web_wait:
+		return
+	if event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch:
+		_web_wait = false
+		play()   # doğrudan girdi olayının içinde çağır: WebAudio bağlamı burada açılır
 
 
 ## Müzik için reverb'lü ayrı bir veriyolu (yoksa oluşturur)
